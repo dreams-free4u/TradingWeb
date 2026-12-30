@@ -471,21 +471,12 @@ img, video { max-width: 100%; }
   font-variant-numeric: tabular-nums;
 }
 [data-theme="dark"] .count-chip { color: #63c79c; }
-.side-scroll {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
 .side-title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 18px 8px;
+  padding: 16px 18px 8px;
   font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
   color: var(--text-3);
 }
-.user-list { padding: 0 10px 8px; display: grid; gap: 3px; align-content: start; }
+.user-list { flex: 1; min-height: 0; padding: 0 10px 10px; display: grid; gap: 3px; align-content: start; }
 .user-item {
   display: flex; align-items: center; gap: 11px;
   width: 100%;
@@ -530,24 +521,16 @@ img, video { max-width: 100%; }
   border: 2px solid var(--surface-2);
   animation: pulse-ring 2.4s infinite;
 }
-.offline-dot {
-  position: absolute; right: -2px; bottom: -2px;
-  width: 11px; height: 11px;
-  border-radius: 50%;
-  background: var(--text-3);
-  border: 2px solid var(--surface-2);
-}
-.user-item.is-active .pulse-dot,
-.user-item.is-active .offline-dot { border-color: var(--brand-soft); }
+.user-item.is-active .pulse-dot { border-color: var(--brand-soft); }
 
 .side-empty {
-  margin: 4px 18px 12px;
-  padding: 14px 14px;
+  margin: 4px 18px 18px;
+  padding: 18px 16px;
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius);
   color: var(--text-3);
-  font-size: 12.5px;
-  line-height: 1.5;
+  font-size: 13px;
+  line-height: 1.55;
   text-align: center;
 }
 .side-foot {
@@ -582,29 +565,6 @@ img, video { max-width: 100%; }
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .chat-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
-
-.friend-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 12px;
-  border-radius: 99px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface-2);
-  color: var(--text-2);
-  font-size: 12px;
-  font-weight: 650;
-  transition: background-color .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease);
-}
-.friend-btn svg { width: 14px; height: 14px; }
-.friend-btn:hover { border-color: var(--brand); color: var(--brand); }
-.friend-btn.is-friend {
-  background: var(--brand-soft);
-  border-color: var(--brand-ring);
-  color: var(--brand);
-}
-[data-theme="dark"] .friend-btn.is-friend { color: #6fd0a6; }
 
 .gender, .age {
   font-size: 11px;
@@ -901,40 +861,31 @@ html[data-theme="dark"] .toast.error { background: var(--warn); color: #1b0f0a; 
     border-right: 0;
     border-bottom: 1px solid var(--border);
   }
-  .side-head { min-height: 54px; padding: 0 14px; }
-  .side-scroll {
-    flex-direction: row;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 6px 10px;
-    gap: 12px;
-    align-items: center;
-  }
-  .side-scroll::-webkit-scrollbar { height: 0; }
-  .side-title {
-    padding: 0 4px;
-    white-space: nowrap;
-    font-size: 10.5px;
-  }
+  .side-head { min-height: 58px; padding: 0 14px; }
+  .side-title { display: none; }
   .user-list {
-    display: flex; gap: 6px;
-    padding: 0;
-    flex-shrink: 0;
+    display: flex; gap: 8px;
+    padding: 10px 12px;
+    overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    align-content: stretch;
   }
-  .user-list > li { flex: 0 0 auto; }
+  .user-list::-webkit-scrollbar { height: 0; }
+  .user-list > li { flex: 0 0 auto; scroll-snap-align: start; }
   .user-item {
     flex-direction: column;
-    gap: 5px;
-    width: 78px;
+    gap: 7px;
+    width: 86px;
     min-height: 0;
-    padding: 8px 6px;
+    padding: 10px 6px;
     text-align: center;
   }
   .user-meta { width: 100%; }
-  .user-name { font-size: 11.5px; }
-  .user-line { justify-content: center; flex-wrap: wrap; gap: 3px; }
+  .user-name { font-size: 12px; }
+  .user-line { justify-content: center; flex-wrap: wrap; gap: 4px; }
   .user-sub { display: none; }
-  .side-empty { margin: 0; padding: 8px 12px; white-space: nowrap; font-size: 11.5px; }
+  .side-empty { margin: 0 12px 12px; }
   .side-foot { display: none; }
   .chat-head { min-height: 60px; padding: 0 8px 0 14px; }
   .messages { padding: 16px 13px 12px; }
@@ -943,8 +894,6 @@ html[data-theme="dark"] .toast.error { background: var(--warn); color: #1b0f0a; 
   video.bubble-media { min-width: 170px; }
   .temp-chip span { display: none; }
   .temp-chip { padding: 0; width: 32px; justify-content: center; }
-  .friend-btn span { display: none; }
-  .friend-btn { padding: 0; width: 32px; justify-content: center; }
   .composer { padding: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 420px) {
@@ -1000,7 +949,7 @@ html[data-theme="dark"] .toast.error { background: var(--warn); color: #1b0f0a; 
       </li>
       <li>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-        <span>Public chats expire 24 hours after the last message, unless you add each other as friends.</span>
+        <span>A conversation is deleted automatically 24 hours after its last message.</span>
       </li>
       <li>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
@@ -1106,14 +1055,14 @@ html[data-theme="dark"] .toast.error { background: var(--warn); color: #1b0f0a; 
       </div>
 
       <button class="btn btn-primary btn-wide" id="join-btn" type="submit" disabled>Create account &amp; join</button>
-      <p class="fineprint" id="auth-fineprint">Your account is saved in our cloud server and stays signed in on reload.</p>
+      <p class="fineprint" id="auth-fineprint">Your account is saved in Google Drive and stays signed in on reload.</p>
     </form>
   </div>
 </section>
 
 <section class="screen app" id="screen-app">
   <div class="app-inner">
-    <aside class="sidebar" aria-label="People and friends">
+    <aside class="sidebar" aria-label="Online users">
       <div class="side-head">
         <div class="brand">
           <span class="brand-mark" aria-hidden="true">
@@ -1123,17 +1072,9 @@ html[data-theme="dark"] .toast.error { background: var(--warn); color: #1b0f0a; 
         </div>
         <span class="count-chip" id="online-count" aria-live="polite">0</span>
       </div>
-
-      <div class="side-scroll scroll-y">
-        <div class="side-title"><span>Friends</span><span id="friend-count">0</span></div>
-        <ul class="user-list" id="friend-list"></ul>
-        <div class="side-empty" id="friend-empty">No friends added yet. Add someone in chat to keep your history.</div>
-
-        <div class="side-title"><span>People available now</span></div>
-        <ul class="user-list" id="user-list"></ul>
-        <div class="side-empty" id="user-empty" hidden>Nobody else is online right now. This list updates the moment someone joins.</div>
-      </div>
-
+      <div class="side-title">People available now</div>
+      <ul class="user-list scroll-y" id="user-list"></ul>
+      <div class="side-empty" id="user-empty" hidden>Nobody else is online right now. This list updates the moment someone joins.</div>
       <div class="side-foot">
         <span class="avatar" id="me-avatar" aria-hidden="true">?</span>
         <span class="me-meta">
@@ -1157,14 +1098,10 @@ html[data-theme="dark"] .toast.error { background: var(--warn); color: #1b0f0a; 
           </span>
         </div>
         <div class="chat-actions">
-          <button class="friend-btn" id="friend-toggle-btn" type="button" hidden>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
-            <span id="friend-toggle-label">Add friend</span>
-          </button>
           <span class="temp-chip" id="temp-chip" role="note"
-                title="Chats expire 24 hours after the last message unless you add each other as friends.">
+                title="Active session: your account stays signed in across reloads, and messages expire 24 hours after the last activity.">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/></svg>
-            <span id="temp-chip-label">24h chat expiry</span>
+            <span>24h chat expiry</span>
           </span>
           <button class="icon-btn" id="settings-btn" type="button" aria-label="Open settings" aria-haspopup="dialog">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.11a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.11a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.08A1.7 1.7 0 0 0 10 4.6V3a2 2 0 1 1 4 0v.11a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.08c.25.6.83 1 1.48 1.03H21a2 2 0 1 1 0 4h-.11a1.7 1.7 0 0 0-1.49 1.03z"/></svg>
@@ -1198,7 +1135,7 @@ html[data-theme="dark"] .toast.error { background: var(--warn); color: #1b0f0a; 
           <div class="upload-head"><span id="upload-name"></span><span id="upload-pct">0%</span></div>
           <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="upload-bar-wrap"><span id="upload-bar"></span></div>
           <div class="upload-foot">
-            <span class="upload-note" id="upload-note">Uploading to cloud server...</span>
+            <span class="upload-note" id="upload-note">Uploading to Google Drive...</span>
             <button class="btn btn-ghost btn-sm" id="upload-cancel" type="button">Cancel</button>
           </div>
         </div>
@@ -1255,52 +1192,20 @@ html[data-theme="dark"] .toast.error { background: var(--warn); color: #1b0f0a; 
         <div class="info-row">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg>
           <div>
-            <strong>Chat expiry &amp; friends</strong>
-            <span>Non-friend chats expire 24 hours after the last message. Add someone as a friend to keep your chat permanently even when they go offline.</span>
+            <strong>24-hour chat expiry</strong>
+            <span>Messages and shared media are deleted 24 hours after the last activity in a conversation.</span>
           </div>
         </div>
         <div class="info-row">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.8-7 9-4.1-1.2-7-4.8-7-9V6z"/></svg>
           <div>
-            <strong>Cloud server storage</strong>
-            <span>Your account and shared media are stored securely on our cloud server.</span>
+            <strong>Cloud media storage</strong>
+            <span>Photos and videos sent in chat are stored on Google Drive.</span>
           </div>
         </div>
       </section>
 
       <button class="btn btn-danger" id="leave-btn" type="button">Log out</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal" id="modal-welcome" hidden>
-  <div class="modal-backdrop" data-close-welcome></div>
-  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
-    <div class="modal-head">
-      <h2 id="welcome-title">Account Created</h2>
-      <button class="icon-btn" type="button" data-close-welcome aria-label="Close">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-      </button>
-    </div>
-    <div class="modal-body">
-      <section class="setting">
-        <h3>How Chat Expiry &amp; Friends Work</h3>
-        <div class="info-row">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/></svg>
-          <div>
-            <strong>24-Hour Expiry for Regular Chats</strong>
-            <span>Conversations with people who are not on your friend list automatically expire and clear 24 hours after the last message.</span>
-          </div>
-        </div>
-        <div class="info-row">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          <div>
-            <strong>Keep Chats Forever with Friends</strong>
-            <span>Click <b>Add friend</b> inside any chat to save them to your Friends list. Friend chats never expire, and you can still open and view your conversation even when they go offline.</span>
-          </div>
-        </div>
-      </section>
-      <button class="btn btn-primary btn-wide" style="margin-top:0" type="button" data-close-welcome>Got it, start chatting</button>
     </div>
   </div>
 </div>
@@ -1317,7 +1222,7 @@ html[data-theme="dark"] .toast.error { background: var(--warn); color: #1b0f0a; 
 <script id="app-script">(function () {
   'use strict';
 
-  var CLOUD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzRYq0VNGHe6oslfNc-WKGQLret1pkI-ovwwpF3GEdg17TF-tnT9DRXNqFg7e1JeBb5/exec';
+  var GAS_URL = 'https://script.google.com/macros/s/AKfycbzRYq0VNGHe6oslfNc-WKGQLret1pkI-ovwwpF3GEdg17TF-tnT9DRXNqFg7e1JeBb5/exec';
   var NAME_MAX = 20;
   var TEXT_MAX = 2000;
   var MEDIA_MAX_BYTES = 18 * 1024 * 1024;
@@ -1481,7 +1386,6 @@ html[data-theme="dark"] .toast.error { background: var(--warn); color: #1b0f0a; 
     pickGender: '',
     pickAge: '',
     online: new Map(),
-    friends: new Map(),
     peer: null,
     peerOnline: false,
     roomId: null,
@@ -1496,7 +1400,6 @@ html[data-theme="dark"] .toast.error { background: var(--warn); color: #1b0f0a; 
     presenceRef: null,
     presenceWatchers: [],
     onlineRef: null,
-    friendsRef: null,
     pending: null,
     upload: null,
     uploadAbort: null
@@ -1527,13 +1430,13 @@ html[data-theme="dark"] .toast.error { background: var(--warn); color: #1b0f0a; 
     return did;
   }
 
-  async function callCloudServer(payload) {
-    var res = await fetch(CLOUD_ENDPOINT, {
+  async function callGas(payload) {
+    var res = await fetch(GAS_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload)
     });
-    if (!res.ok) throw new Error('Cloud server error ' + res.status);
+    if (!res.ok) throw new Error('Server HTTP ' + res.status);
     return await res.json();
   }
 
@@ -1569,16 +1472,12 @@ html[data-theme="dark"] .toast.error { background: var(--warn); color: #1b0f0a; 
     } catch (e) { return null; }
   }
 
-  function isFriend(userId) {
-    return !!(userId && state.friends.has(userId));
-  }
-
   function boot() {
     cacheEls();
     populateAges();
     initTheme();
     bindEvents();
-    initCloudBase();
+    initFirebase();
     updateRegisterState();
     restoreSessionIfExists();
   }
@@ -1601,23 +1500,21 @@ html[data-theme="dark"] .toast.error { background: var(--warn); color: #1b0f0a; 
       'signup-only-fields', 'auth-fineprint', 'name-input', 'name-count', 'name-error',
       'pass-input', 'toggle-pass', 'eye-icon-show', 'eye-icon-hide',
       'gender-group', 'age-select', 'agree', 'join-btn', 'register-form',
-      'online-count', 'friend-count', 'friend-list', 'friend-empty',
-      'user-list', 'user-empty', 'me-avatar',
+      'online-count', 'user-list', 'user-empty', 'me-avatar',
       'me-name', 'me-gender', 'me-age', 'chat-avatar', 'chat-name', 'chat-gender', 'chat-age', 'chat-sub',
-      'friend-toggle-btn', 'friend-toggle-label', 'temp-chip', 'temp-chip-label',
       'settings-btn', 'messages', 'composer', 'chat-notice', 'chat-notice-text', 'chat-notice-btn',
       'attach-card', 'attach-thumb', 'attach-name', 'attach-size', 'attach-send', 'attach-remove',
       'upload-box', 'upload-name', 'upload-pct', 'upload-bar', 'upload-bar-wrap', 'upload-note',
       'upload-cancel', 'media-input', 'attach-btn', 'msg-input', 'send-btn', 'modal-settings',
-      'modal-welcome', 'leave-btn', 'toasts', 'session-id-text', 'screen-warning', 'screen-register', 'screen-app'
+      'leave-btn', 'toasts', 'session-id-text', 'screen-warning', 'screen-register', 'screen-app'
     ].forEach(function (id) {
       els[id] = document.getElementById(id);
     });
   }
 
-  function initCloudBase() {
+  function initFirebase() {
     if (typeof firebase === 'undefined') {
-      toast('CloudBase could not load. Check your connection and reload.', 'error');
+      toast('Firebase could not load. Check your connection and reload.', 'error');
       return;
     }
     try {
@@ -1625,13 +1522,13 @@ html[data-theme="dark"] .toast.error { background: var(--warn); color: #1b0f0a; 
       db = firebase.database();
       serverTs = firebase.database.ServerValue.TIMESTAMP;
     } catch (err) {
-      console.error('[RandomChat] cloudbase init failed', err);
-      toast('CloudBase is unavailable right now.', 'error');
+      console.error('[RandomChat] database init failed', err);
+      toast('Realtime Database is unavailable for this project.', 'error');
     }
     try { auth = firebase.auth ? firebase.auth() : null; } catch (err) { auth = null; }
   }
 
-  async function ensureCloudAuth() {
+  async function ensureFirebaseAuth() {
     if (!auth) return;
     try {
       if (!auth.currentUser) {
@@ -1658,19 +1555,18 @@ html[data-theme="dark"] .toast.error { background: var(--warn); color: #1b0f0a; 
       renderMe();
       resetChatUi();
 
-      await ensureCloudAuth();
+      await ensureFirebaseAuth();
       if (db) {
         try {
           await registerPresence();
           watchConnection();
-          watchFriends();
           watchOnlineUsers();
         } catch (err) {
           toast('Reconnecting to chat...', 'error');
         }
       }
 
-      callCloudServer({ action: 'ping', username: state.name }).catch(function () {});
+      callGas({ action: 'ping', username: state.name }).catch(function () {});
 
       var savedPeer = getSavedActivePeer();
       if (savedPeer && savedPeer.id && savedPeer.name) {
@@ -1733,12 +1629,14 @@ html[data-theme="dark"] .toast.error { background: var(--warn); color: #1b0f0a; 
     els['tab-signup'].setAttribute('aria-selected', isSignup ? 'true' : 'false');
     els['tab-login'].setAttribute('aria-selected', !isSignup ? 'true' : 'false');
     els['signup-only-fields'].hidden = !isSignup;
-    els['auth-fineprint'].hidden = !isSignup;
     els['register-title'].textContent = isSignup ? 'Create your account.' : 'Welcome back.';
     els['register-lead'].textContent = isSignup
       ? 'This is how people online will see you. Up to 3 accounts allowed per device.'
       : 'Sign in with your existing display name and password.';
     els['join-btn'].textContent = isSignup ? 'Create account & join' : 'Sign in';
+    els['auth-fineprint'].textContent = isSignup
+      ? 'Your account is saved in Google Drive and stays signed in on reload.'
+      : 'Inactive accounts are automatically deleted after 2 months.';
     setFieldError('');
     updateRegisterState();
   }
@@ -1825,30 +1723,6 @@ html[data-theme="dark"] .toast.error { background: var(--warn); color: #1b0f0a; 
     state.presenceWatchers.push({ ref: ref, event: 'value', handler: handler });
   }
 
-  function watchFriends() {
-    if (state.friendsRef) state.friendsRef.off();
-    state.friendsRef = db.ref('friends/' + state.id);
-    state.friendsRef.on('value', function (snap) {
-      var raw = snap.val() || {};
-      state.friends = new Map();
-      Object.keys(raw).forEach(function (key) {
-        var f = raw[key];
-        if (!f || typeof f !== 'object') return;
-        var id = typeof f.id === 'string' && f.id ? f.id : key;
-        state.friends.set(id, {
-          id: id,
-          name: sanitizeName(f.name) || 'Friend',
-          gender: isValidGender(f.gender) ? f.gender : '',
-          age: isValidAge(f.age) ? Number(f.age) : ''
-        });
-      });
-      renderFriendList();
-      renderUserList();
-      syncFriendHeaderState();
-      syncPeerPresence();
-    });
-  }
-
   function watchOnlineUsers() {
     if (state.onlineRef) state.onlineRef.off();
     state.onlineRef = db.ref('online_users');
@@ -1867,11 +1741,10 @@ html[data-theme="dark"] .toast.error { background: var(--warn); color: #1b0f0a; 
           age: isValidAge(user.age) ? Number(user.age) : ''
         });
       });
-      renderFriendList();
       renderUserList();
       syncPeerPresence();
     }, function (err) {
-      toast(describeError(err, 'Cannot read the online list right now.'), 'error');
+      toast(describeError(err, 'Cannot read the online list. Check your database rules.'), 'error');
     });
   }
 
@@ -1883,151 +1756,76 @@ html[data-theme="dark"] .toast.error { background: var(--warn); color: #1b0f0a; 
     els['session-id-text'].textContent = 'Signed in as ' + state.name + ' (' + genderLabel(state.gender) + ', ' + state.age + '). Your account stays active across reloads and is deleted after 2 months of inactivity.';
   }
 
-  function buildUserRow(user, isOnline) {
-    var active = !!(state.peer && state.peer.id === user.id);
-    var li = document.createElement('li');
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'user-item' + (active ? ' is-active' : '');
-    btn.dataset.userId = user.id;
-    btn.dataset.source = isOnline ? 'online' : 'friend';
-    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-
-    var avatar = document.createElement('span');
-    avatar.className = 'avatar';
-    avatar.textContent = initialsOf(user.name);
-    var dot = document.createElement('span');
-    dot.className = isOnline ? 'pulse-dot' : 'offline-dot';
-    dot.setAttribute('aria-hidden', 'true');
-    avatar.appendChild(dot);
-
-    var meta = document.createElement('span');
-    meta.className = 'user-meta';
-    var line = document.createElement('span');
-    line.className = 'user-line';
-    var name = document.createElement('span');
-    name.className = 'user-name';
-    name.textContent = user.name;
-    line.appendChild(name);
-
-    var label = genderLabel(user.gender);
-    if (label) {
-      var gender = document.createElement('span');
-      gender.className = 'gender';
-      gender.textContent = label;
-      line.appendChild(gender);
-    }
-    if (user.age) {
-      var ageEl = document.createElement('span');
-      ageEl.className = 'age';
-      ageEl.textContent = String(user.age);
-      line.appendChild(ageEl);
-    }
-    meta.appendChild(line);
-
-    btn.appendChild(avatar);
-    btn.appendChild(meta);
-    li.appendChild(btn);
-    return li;
-  }
-
-  function renderFriendList() {
-    var friends = Array.from(state.friends.values()).sort(function (a, b) {
-      return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
-    });
-    els['friend-list'].textContent = '';
-    els['friend-count'].textContent = String(friends.length);
-    els['friend-empty'].hidden = friends.length > 0;
-    if (!friends.length) return;
-
-    var frag = document.createDocumentFragment();
-    friends.forEach(function (f) {
-      var liveUser = state.online.get(f.id);
-      var displayUser = liveUser || f;
-      frag.appendChild(buildUserRow(displayUser, !!liveUser));
-    });
-    els['friend-list'].appendChild(frag);
-  }
-
   function renderUserList() {
-    var users = Array.from(state.online.values()).filter(function (u) {
-      return !state.friends.has(u.id);
-    }).sort(function (a, b) {
+    var users = Array.from(state.online.values()).sort(function (a, b) {
       return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
     });
     els['user-list'].textContent = '';
-    els['online-count'].textContent = String(state.online.size);
+    els['online-count'].textContent = String(users.length);
     els['user-empty'].hidden = users.length > 0;
     if (!users.length) return;
 
     var frag = document.createDocumentFragment();
     users.forEach(function (user) {
-      frag.appendChild(buildUserRow(user, true));
+      var active = !!(state.peer && state.peer.id === user.id);
+      var li = document.createElement('li');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'user-item' + (active ? ' is-active' : '');
+      btn.dataset.userId = user.id;
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+
+      var avatar = document.createElement('span');
+      avatar.className = 'avatar';
+      avatar.textContent = initialsOf(user.name);
+      var dot = document.createElement('span');
+      dot.className = 'pulse-dot';
+      dot.setAttribute('aria-hidden', 'true');
+      avatar.appendChild(dot);
+
+      var meta = document.createElement('span');
+      meta.className = 'user-meta';
+      var line = document.createElement('span');
+      line.className = 'user-line';
+      var name = document.createElement('span');
+      name.className = 'user-name';
+      name.textContent = user.name;
+      line.appendChild(name);
+
+      var label = genderLabel(user.gender);
+      if (label) {
+        var gender = document.createElement('span');
+        gender.className = 'gender';
+        gender.textContent = label;
+        line.appendChild(gender);
+      }
+      if (user.age) {
+        var ageEl = document.createElement('span');
+        ageEl.className = 'age';
+        ageEl.textContent = String(user.age);
+        line.appendChild(ageEl);
+      }
+      meta.appendChild(line);
+
+      btn.appendChild(avatar);
+      btn.appendChild(meta);
+      li.appendChild(btn);
+      frag.appendChild(li);
     });
     els['user-list'].appendChild(frag);
-  }
-
-  async function toggleFriend() {
-    if (!state.peer || !state.joined || !db) return;
-    var peer = state.peer;
-    var friendRef = db.ref('friends/' + state.id + '/' + peer.id);
-    var already = isFriend(peer.id);
-
-    try {
-      if (already) {
-        await friendRef.remove();
-        toast(peer.name + ' removed from friends.');
-      } else {
-        await friendRef.set({
-          id: peer.id,
-          name: peer.name,
-          gender: peer.gender || '',
-          age: peer.age || '',
-          addedAt: serverTs
-        });
-        toast(peer.name + ' added to friends! Chat will never expire.');
-      }
-      if (state.roomRef) {
-        await state.roomRef.child('keepForever').set(!already).catch(function () {});
-      }
-    } catch (err) {
-      toast('Could not update friend list.', 'error');
-    }
-  }
-
-  function syncFriendHeaderState() {
-    var btn = els['friend-toggle-btn'];
-    if (!state.peer) {
-      btn.hidden = true;
-      return;
-    }
-    btn.hidden = false;
-    var friend = isFriend(state.peer.id);
-    btn.classList.toggle('is-friend', friend);
-    els['friend-toggle-label'].textContent = friend ? 'Friends' : 'Add friend';
-    els['temp-chip-label'].textContent = friend ? 'No expiry' : '24h chat expiry';
-    els['temp-chip'].setAttribute('title', friend
-      ? 'Friend chat: this conversation does not expire and stays saved in your Friends list.'
-      : 'Chats expire 24 hours after the last message unless you add each other as friends.');
-    refreshChatStatus();
   }
 
   function syncPeerPresence() {
     if (!state.peer) return;
     var online = state.online.has(state.peer.id);
-    var friend = isFriend(state.peer.id);
+    if (online === state.peerOnline) return;
     state.peerOnline = online;
-
     if (!online) {
-      if (friend) {
-        showNotice(state.peer.name + ' is offline. You can still view your chat history in your Friends list.');
-      } else {
-        showNotice(state.peer.name + ' is currently offline.');
-      }
+      showNotice(state.peer.name + ' is currently offline. Messages can be sent when they return.');
       setComposerEnabled(false);
     } else {
       hideNotice();
-      setComposerEnabled(!state.expired || friend);
+      setComposerEnabled(true);
     }
     refreshChatStatus();
   }
@@ -2044,18 +1842,18 @@ html[data-theme="dark"] .toast.error { background: var(--warn); color: #1b0f0a; 
       if (!isValidAge(state.pickAge)) { toast('Select your age (1-100) to continue.', 'error'); return; }
       if (!els.agree.checked) { toast('Please confirm the website rules to continue.', 'error'); return; }
     }
-    if (!db) { toast('CloudBase unavailable. Check your connection and reload.', 'error'); return; }
+    if (!db) { toast('Database unavailable. Check your connection and reload.', 'error'); return; }
 
     setFieldError('');
     setJoinBusy(true);
     try {
-      await ensureCloudAuth();
+      await ensureFirebaseAuth();
       var deviceId = getDeviceId();
       var resp;
 
       if (isSignup) {
         var newId = makeLocalId();
-        resp = await callCloudServer({
+        resp = await callGas({
           action: 'register',
           id: newId,
           username: nameRes.value,
@@ -2065,7 +1863,7 @@ html[data-theme="dark"] .toast.error { background: var(--warn); color: #1b0f0a; 
           deviceId: deviceId
         });
       } else {
-        resp = await callCloudServer({
+        resp = await callGas({
           action: 'login',
           username: nameRes.value,
           password: password
@@ -2086,17 +1884,825 @@ html[data-theme="dark"] .toast.error { background: var(--warn); color: #1b0f0a; 
       saveSessionToStorage();
       await registerPresence();
       watchConnection();
-      watchFriends();
       watchOnlineUsers();
       renderMe();
       resetChatUi();
       showScreen('screen-app');
-
-      if (isSignup) {
-        openWelcomeModal();
-      }
     } catch (err) {
       state.joined = false;
       state.id = null;
       console.error('[RandomChat] join failed', err);
-      toast(err.message || 'Could not sign
+      toast(err.message || 'Could not sign in right now. Check your connection and try again.', 'error');
+    } finally {
+      setJoinBusy(false);
+    }
+  }
+
+  function leaveSession() {
+    clearSessionStorage();
+    teardownSession();
+    resetRegisterForm();
+    showScreen('screen-warning');
+    toast('Logged out.');
+  }
+
+  function teardownSession() {
+    detachChatListeners();
+    clearPending();
+    if (state.onlineRef) {
+      try { state.onlineRef.off(); } catch (err) {}
+      state.onlineRef = null;
+    }
+    state.presenceWatchers.forEach(function (entry) {
+      try { entry.ref.off(entry.event, entry.handler); } catch (err) {}
+    });
+    state.presenceWatchers = [];
+    if (state.presenceRef) {
+      try { state.presenceRef.onDisconnect().cancel(); } catch (err) {}
+      state.presenceRef.remove().catch(function () {});
+      state.presenceRef = null;
+    }
+    state.joined = false;
+    state.id = null;
+    state.name = '';
+    state.gender = '';
+    state.age = null;
+    state.peer = null;
+    state.peerOnline = false;
+    state.roomId = null;
+    state.lastActivity = null;
+    state.expired = false;
+    state.online = new Map();
+    els['user-list'].textContent = '';
+    els['online-count'].textContent = '0';
+    els['user-empty'].hidden = true;
+  }
+
+  function closeChat() {
+    detachChatListeners();
+    saveActivePeer(null);
+    state.roomId = null;
+    state.lastActivity = null;
+    state.expired = false;
+    resetChatUi();
+    renderUserList();
+  }
+
+  function resetChatUi() {
+    clearMessages();
+    state.peer = null;
+    state.peerOnline = false;
+    state.roomId = null;
+    refreshChatStatus();
+    els['chat-avatar'].textContent = '?';
+    els['chat-name'].textContent = 'Pick someone to chat';
+    els['chat-gender'].textContent = '';
+    els['chat-age'].textContent = '';
+    setComposerEnabled(false);
+    hideNotice();
+    setEmptyState('no-peer');
+  }
+
+  function setChatSub(text) {
+    els['chat-sub'].textContent = text;
+  }
+
+  function refreshChatStatus() {
+    if (!state.peer) { setChatSub('Private conversation'); return; }
+    if (!state.peerOnline) { setChatSub('Offline'); return; }
+    if (state.expired) { setChatSub('This conversation expired'); return; }
+    var remaining = formatRemaining(state.lastActivity, Date.now());
+    setChatSub(remaining ? ('Online · expires in ' + remaining) : 'Online');
+  }
+
+  function updateChatHeader() {
+    if (!state.peer) {
+      els['chat-avatar'].textContent = '?';
+      els['chat-name'].textContent = 'Pick someone to chat';
+      els['chat-gender'].textContent = '';
+      els['chat-age'].textContent = '';
+    } else {
+      els['chat-avatar'].textContent = initialsOf(state.peer.name);
+      els['chat-name'].textContent = state.peer.name;
+      els['chat-gender'].textContent = genderLabel(state.peer.gender);
+      els['chat-age'].textContent = state.peer.age ? String(state.peer.age) : '';
+    }
+    refreshChatStatus();
+  }
+
+  function detachChatListeners() {
+    state.listeners.forEach(function (entry) {
+      try { entry.ref.off(entry.event, entry.handler); } catch (err) {}
+    });
+    state.listeners = [];
+    state.roomRef = null;
+    state.rendered = Object.create(null);
+    state.lastSenderId = null;
+    state.lastTs = 0;
+  }
+
+  async function ensureRoom() {
+    var ref = db.ref('chats/' + state.roomId);
+    state.roomRef = ref;
+
+    var exists = false;
+    try {
+      var snap = await ref.child('participants').once('value');
+      exists = snap.exists();
+    } catch (err) {
+      if (!isPermissionError(err)) throw err;
+    }
+    if (exists) { state.roomMissing = false; return; }
+
+    var participants = {};
+    participants[state.id] = { name: state.name, gender: state.gender, age: state.age };
+    participants[state.peer.id] = { name: state.peer.name, gender: state.peer.gender, age: state.peer.age || '' };
+    try {
+      await ref.set({ participants: participants, createdAt: serverTs, lastActivity: serverTs });
+      state.roomMissing = false;
+    } catch (err) {
+      var again = await ref.child('participants').once('value').catch(function () { return null; });
+      if (again && again.exists()) { state.roomMissing = false; return; }
+      throw err;
+    }
+  }
+
+  async function openChat(user, isRestore) {
+    if (!user || !state.joined) return;
+    if (!isRestore && state.peer && state.peer.id === user.id) return;
+
+    detachChatListeners();
+    state.peer = { id: user.id, name: user.name, gender: user.gender, age: user.age || '' };
+    saveActivePeer(state.peer);
+    state.peerOnline = isRestore ? state.online.has(user.id) : true;
+    state.roomId = roomIdFor(state.id, user.id);
+    state.expired = false;
+    state.lastActivity = null;
+
+    clearMessages();
+    hideNotice();
+    hideAttach();
+    hideUpload();
+    renderUserList();
+    updateChatHeader();
+    setComposerEnabled(false);
+    setEmptyState('loading');
+
+    try {
+      await ensureRoom();
+      if (!state.peer || state.peer.id !== user.id) return;
+      attachChatListeners();
+      setEmptyState('no-messages');
+      if (!state.peerOnline) {
+        showNotice(state.peer.name + ' is currently offline.');
+        setComposerEnabled(false);
+      } else {
+        setComposerEnabled(!state.expired);
+      }
+    } catch (err) {
+      console.error('[RandomChat] openChat failed', err);
+      setEmptyState('error', describeError(err, 'Could not open this conversation.'));
+      showNotice('This conversation is unavailable right now.');
+      toast(describeError(err, 'Could not open this conversation.'), 'error');
+    }
+  }
+
+  function attachChatListeners() {
+    var roomRef = state.roomRef;
+    if (!roomRef) return;
+
+    var messagesQuery = roomRef.child('messages').orderByChild('ts').limitToLast(200);
+    var onAdded = messagesQuery.on('child_added', function (snap) {
+      onMessageAdded(snap.key, snap.val());
+    });
+    var onChanged = messagesQuery.on('child_changed', function (snap) {
+      onMessageChanged(snap.key, snap.val());
+    });
+    state.listeners.push({ ref: messagesQuery, event: 'child_added', handler: onAdded });
+    state.listeners.push({ ref: messagesQuery, event: 'child_changed', handler: onChanged });
+
+    var activityRef = roomRef.child('lastActivity');
+    var onActivity = activityRef.on('value', function (snap) {
+      state.lastActivity = typeof snap.val() === 'number' ? snap.val() : null;
+      state.expired = isExpired(state.lastActivity, Date.now());
+      if (state.expired) {
+        showNotice('This conversation expired after 24 hours without activity and is being removed.');
+        setComposerEnabled(false);
+      }
+      refreshChatStatus();
+    });
+    state.listeners.push({ ref: activityRef, event: 'value', handler: onActivity });
+  }
+
+  function clearMessages() {
+    els.messages.textContent = '';
+  }
+
+  function removeEmpty() {
+    var empty = document.getElementById('chat-empty');
+    if (empty) empty.remove();
+  }
+
+  function setEmptyState(kind, detail) {
+    removeEmpty();
+    if (!kind) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'empty';
+    wrap.id = 'chat-empty';
+
+    var icon = document.createElement('div');
+    icon.className = 'empty-icon';
+    icon.innerHTML = ICON_LEAF;
+
+    var title = document.createElement('h3');
+    var text = document.createElement('p');
+
+    if (kind === 'no-peer') {
+      title.textContent = 'Pick someone to talk to';
+      text.textContent = 'Everyone in the list is online right now. Choose a name and say hello.';
+    } else if (kind === 'no-messages') {
+      title.textContent = 'Say hello to ' + (state.peer ? state.peer.name : 'them');
+      text.textContent = 'Messages, photos and videos stay here until 24 hours after the last activity.';
+    } else if (kind === 'loading') {
+      title.textContent = 'Opening conversation';
+      text.textContent = 'One moment...';
+    } else if (kind === 'error') {
+      title.textContent = 'Conversation unavailable';
+      text.textContent = detail || 'Try selecting the person again.';
+    } else {
+      return;
+    }
+
+    wrap.appendChild(icon);
+    wrap.appendChild(title);
+    wrap.appendChild(text);
+    els.messages.appendChild(wrap);
+  }
+
+  function isNearBottom() {
+    var box = els.messages;
+    return (box.scrollHeight - box.scrollTop - box.clientHeight) < 150;
+  }
+
+  function scrollToBottom() {
+    var box = els.messages;
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function buildMessageNode(key, msg) {
+    var mine = msg.senderId === state.id;
+    var grouped = state.lastSenderId === msg.senderId &&
+      Math.abs((Number(msg.ts) || 0) - state.lastTs) < 3 * 60 * 1000;
+    state.lastSenderId = msg.senderId;
+    state.lastTs = Number(msg.ts) || Date.now();
+
+    var row = document.createElement('div');
+    row.className = 'msg ' + (mine ? 'me' : 'them') + (grouped ? ' grouped' : '');
+    row.dataset.key = key;
+
+    var body = document.createElement('div');
+    body.className = 'msg-body';
+
+    if (!grouped && !mine) {
+      var sender = document.createElement('div');
+      sender.className = 'msg-sender';
+      var senderName = document.createElement('span');
+      senderName.textContent = sanitizeName(msg.senderName) || 'Guest';
+      sender.appendChild(senderName);
+
+      var senderGender = genderLabel(msg.senderGender);
+      if (senderGender) {
+        var genderEl = document.createElement('span');
+        genderEl.className = 'gender';
+        genderEl.textContent = senderGender;
+        sender.appendChild(genderEl);
+      }
+      if (msg.senderAge) {
+        var ageEl = document.createElement('span');
+        ageEl.className = 'age';
+        ageEl.textContent = String(msg.senderAge);
+        sender.appendChild(ageEl);
+      }
+      body.appendChild(sender);
+    }
+
+    var bubble = document.createElement('div');
+    bubble.className = 'bubble';
+
+    var textValue = typeof msg.text === 'string' ? msg.text : '';
+    var media = (msg.media && typeof msg.media === 'object' && isHttpsUrl(msg.media.url)) ? msg.media : null;
+    if (media && !textValue) bubble.classList.add('media-only');
+
+    if (media) {
+      var isVideo = media.kind === 'video' || /^video\//i.test(String(media.type || ''));
+      if (isVideo) {
+        var video = document.createElement('video');
+        video.className = 'bubble-media';
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        video.src = media.url;
+        video.addEventListener('error', function () {
+          bubble.classList.remove('media-only');
+          var note = document.createElement('p');
+          note.textContent = 'This video is no longer available. It may have expired.';
+          bubble.appendChild(note);
+          video.remove();
+        });
+        bubble.appendChild(video);
+      } else {
+        var link = document.createElement('a');
+        link.href = media.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.setAttribute('aria-label', 'Open shared photo in a new tab');
+        var img = document.createElement('img');
+        img.className = 'bubble-media is-loading';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.alt = 'Shared photo';
+        img.addEventListener('load', function () { img.classList.remove('is-loading'); });
+        img.addEventListener('error', function () {
+          bubble.classList.remove('media-only');
+          if (link.parentNode) link.remove();
+          var note = document.createElement('p');
+          note.textContent = 'This photo is no longer available. It may have expired.';
+          bubble.appendChild(note);
+        });
+        img.src = media.url;
+        link.appendChild(img);
+        bubble.appendChild(link);
+      }
+    }
+
+    if (textValue) {
+      var textEl = document.createElement('div');
+      if (media) textEl.className = 'bubble-caption';
+      textEl.textContent = textValue;
+      bubble.appendChild(textEl);
+    }
+
+    body.appendChild(bubble);
+
+    var foot = document.createElement('div');
+    foot.className = 'msg-foot';
+    var time = document.createElement('span');
+    time.textContent = formatClock(msg.ts);
+    foot.appendChild(time);
+    if (mine) {
+      var tick = document.createElement('span');
+      tick.className = 'tick' + (msg.deliveredAt ? ' is-delivered' : '');
+      tick.dataset.tick = key;
+      tick.textContent = msg.deliveredAt ? 'Delivered' : 'Sent';
+      foot.appendChild(tick);
+    }
+    body.appendChild(foot);
+
+    row.appendChild(body);
+    return row;
+  }
+
+  function onMessageAdded(key, msg) {
+    if (!msg || typeof msg !== 'object' || !key) return;
+    if (state.rendered[key]) return;
+    var stick = isNearBottom() || msg.senderId === state.id;
+    var node = buildMessageNode(key, msg);
+    state.rendered[key] = node;
+    removeEmpty();
+    els.messages.appendChild(node);
+    if (stick) scrollToBottom();
+    if (msg.senderId !== state.id && !msg.deliveredAt) ackDelivery(key);
+  }
+
+  function onMessageChanged(key, msg) {
+    var node = state.rendered[key];
+    if (!node || !msg) return;
+    var tick = node.querySelector('[data-tick]');
+    if (tick && msg.deliveredAt) {
+      tick.textContent = 'Delivered';
+      tick.classList.add('is-delivered');
+    }
+  }
+
+  function ackDelivery(key) {
+    db.ref('chats/' + state.roomId + '/messages/' + key + '/deliveredAt')
+      .set(serverTs)
+      .catch(function () {});
+  }
+
+  function canSend() {
+    return !!(state.joined && state.peer && state.peerOnline && state.roomRef && !state.expired);
+  }
+
+  function setComposerEnabled(enabled) {
+    els.composer.classList.toggle('is-disabled', !enabled);
+    els['msg-input'].disabled = !enabled;
+    els['attach-btn'].disabled = !enabled;
+    if (!enabled) els['send-btn'].disabled = true;
+    else updateSendState();
+  }
+
+  function updateSendState() {
+    var ready = canSend() && !state.upload;
+    var text = ready && els['msg-input'].value.trim().length > 0;
+    var media = ready && !!state.pending;
+    var btn = els['send-btn'];
+    btn.disabled = !(text || media);
+    btn.setAttribute('aria-label', text ? 'Send message' : media ? 'Send attachment' : 'Send message');
+  }
+
+  function writeMessage(key, payload) {
+    var updates = {};
+    updates['chats/' + state.roomId + '/messages/' + key] = payload;
+    updates['chats/' + state.roomId + '/lastActivity'] = serverTs;
+    return db.ref().update(updates);
+  }
+
+  async function sendText() {
+    if (!canSend()) return;
+    var res = validateText(els['msg-input'].value);
+    if (!res.ok) return;
+    var key = db.ref('chats/' + state.roomId + '/messages').push().key;
+    var payload = {
+      senderId: state.id,
+      senderName: state.name,
+      senderGender: state.gender,
+      senderAge: state.age,
+      text: res.value,
+      ts: serverTs
+    };
+    els['msg-input'].value = '';
+    autoGrow();
+    updateSendState();
+    try {
+      await writeMessage(key, payload);
+    } catch (err) {
+      if (!els['msg-input'].value) els['msg-input'].value = res.value;
+      autoGrow();
+      updateSendState();
+      toast(describeError(err, 'Message not sent.'), 'error');
+    }
+  }
+
+  function clearPending() {
+    if (state.pending && state.pending.url) {
+      try { URL.revokeObjectURL(state.pending.url); } catch (err) {}
+    }
+    state.pending = null;
+  }
+
+  function hideAttach() {
+    els['attach-card'].hidden = true;
+    els['attach-thumb'].textContent = '';
+    updateSendState();
+  }
+
+  function renderAttach() {
+    var pending = state.pending;
+    if (!pending) { hideAttach(); return; }
+    var thumb = els['attach-thumb'];
+    thumb.textContent = '';
+    if (pending.kind === 'image') {
+      var img = document.createElement('img');
+      img.src = pending.url;
+      img.alt = '';
+      thumb.appendChild(img);
+    } else {
+      var video = document.createElement('video');
+      video.src = pending.url;
+      video.muted = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+      thumb.appendChild(video);
+    }
+    els['attach-name'].textContent = pending.name;
+    els['attach-size'].textContent = (pending.kind === 'video' ? 'Video' : 'Photo') + ' · ' + formatBytes(pending.file.size);
+    els['attach-card'].hidden = false;
+    updateSendState();
+  }
+
+  function handleFilePick(event) {
+    var file = event.target.files && event.target.files[0];
+    event.target.value = '';
+    if (!file) return;
+    if (!canSend()) { toast('Pick someone online before sending media.', 'error'); return; }
+    var check = validateMediaFile(file);
+    if (!check.ok) { toast(check.error, 'error'); return; }
+    clearPending();
+    state.pending = {
+      file: file,
+      url: URL.createObjectURL(file),
+      kind: check.kind,
+      type: file.type,
+      name: safeFileName(file.name, file.type)
+    };
+    renderAttach();
+  }
+
+  function setProgress(percent) {
+    var value = Math.max(0, Math.min(100, percent));
+    els['upload-bar'].style.width = value + '%';
+    els['upload-pct'].textContent = value + '%';
+    els['upload-bar-wrap'].setAttribute('aria-valuenow', String(value));
+  }
+
+  function showUpload(name) {
+    els['upload-name'].textContent = name;
+    els['upload-note'].textContent = 'Uploading to Google Drive...';
+    setProgress(0);
+    els['upload-box'].hidden = false;
+  }
+
+  function hideUpload() {
+    els['upload-box'].hidden = true;
+    setProgress(0);
+    updateSendState();
+  }
+
+  function fileToBase64(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () {
+        var result = String(reader.result || '');
+        var idx = result.indexOf(',');
+        resolve(idx >= 0 ? result.slice(idx + 1) : result);
+      };
+      reader.onerror = function () { reject(new Error('Could not read file.')); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function sendPending() {
+    var pending = state.pending;
+    if (!pending || !canSend() || state.upload) return;
+
+    var roomId = state.roomId;
+    var key = db.ref('chats/' + roomId + '/messages').push().key;
+
+    hideAttach();
+    showUpload(pending.name);
+    state.upload = true;
+    state.uploadAbort = false;
+    updateSendState();
+
+    var prog = 10;
+    setProgress(prog);
+    var progTimer = window.setInterval(function () {
+      if (prog < 88) {
+        prog += Math.floor(Math.random() * 8) + 3;
+        if (prog > 88) prog = 88;
+        setProgress(prog);
+      }
+    }, 350);
+
+    try {
+      var base64 = await fileToBase64(pending.file);
+      if (state.uploadAbort) throw new Error('cancelled');
+
+      var resp = await callGas({
+        action: 'uploadMedia',
+        base64: base64,
+        mimeType: pending.type,
+        fileName: roomId + '_' + key + '_' + pending.name,
+        kind: pending.kind
+      });
+
+      window.clearInterval(progTimer);
+      if (state.uploadAbort) throw new Error('cancelled');
+
+      if (!resp || !resp.ok || !isHttpsUrl(resp.url)) {
+        throw new Error((resp && resp.error) || 'Drive upload failed.');
+      }
+
+      setProgress(100);
+      els['upload-note'].textContent = 'Saving to the conversation...';
+
+      if (state.roomId !== roomId) throw new Error('room-changed');
+
+      await writeMessage(key, {
+        senderId: state.id,
+        senderName: state.name,
+        senderGender: state.gender,
+        senderAge: state.age,
+        media: {
+          url: resp.url,
+          fileId: resp.fileId || '',
+          type: pending.type,
+          kind: pending.kind,
+          name: pending.name,
+          size: pending.file.size
+        },
+        ts: serverTs
+      });
+
+      state.upload = null;
+      clearPending();
+      hideUpload();
+      toast(pending.kind === 'video' ? 'Video sent.' : 'Photo sent.');
+    } catch (err) {
+      window.clearInterval(progTimer);
+      state.upload = null;
+      hideUpload();
+      var cancelled = err && err.message === 'cancelled';
+      toast(cancelled ? 'Upload cancelled.' : describeError(err, 'Upload failed. The attachment is still selected so you can retry.'), cancelled ? undefined : 'error');
+      if (state.pending) renderAttach();
+    }
+  }
+
+  function cancelUpload() {
+    if (state.upload) {
+      state.uploadAbort = true;
+      state.upload = null;
+      hideUpload();
+      if (state.pending) renderAttach();
+    }
+  }
+
+  function showNotice(message) {
+    els['chat-notice-text'].textContent = message;
+    els['chat-notice'].hidden = false;
+  }
+
+  function hideNotice() {
+    els['chat-notice'].hidden = true;
+  }
+
+  function autoGrow() {
+    var input = els['msg-input'];
+    input.style.height = 'auto';
+    input.style.height = Math.min(input.scrollHeight, 140) + 'px';
+  }
+
+  var lastFocused = null;
+
+  function openSettings() {
+    lastFocused = document.activeElement;
+    els['modal-settings'].hidden = false;
+    syncThemeButtons();
+    var panel = els['modal-settings'].querySelector('.modal-panel');
+    if (panel) panel.focus({ preventScroll: true });
+  }
+
+  function closeSettings() {
+    els['modal-settings'].hidden = true;
+    if (lastFocused && typeof lastFocused.focus === 'function') {
+      lastFocused.focus({ preventScroll: true });
+    }
+    lastFocused = null;
+  }
+
+  function toast(message, kind) {
+    var wrap = els.toasts;
+    if (!wrap) return;
+    while (wrap.children.length >= 3) wrap.removeChild(wrap.firstChild);
+
+    var el = document.createElement('div');
+    el.className = 'toast' + (kind === 'error' ? ' error' : '');
+    el.setAttribute('role', kind === 'error' ? 'alert' : 'status');
+    el.innerHTML = kind === 'error' ? ICON_ALERT : ICON_INFO;
+    var text = document.createElement('span');
+    text.textContent = message;
+    el.appendChild(text);
+    wrap.appendChild(el);
+
+    window.setTimeout(function () {
+      el.classList.add('is-out');
+      window.setTimeout(function () {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      }, 260);
+    }, kind === 'error' ? 6500 : 3800);
+  }
+
+  function isPermissionError(err) {
+    var code = String((err && (err.code || err.message)) || '');
+    return /permission/i.test(code);
+  }
+
+  function describeError(err, fallback) {
+    var code = String((err && (err.code || err.message)) || '');
+    if (/permission/i.test(code)) {
+      return 'Permission denied. Check your Firebase database rules.';
+    }
+    if (/network|disconnect|unavailable|offline/i.test(code)) return 'Network problem. Check your connection and try again.';
+    if (/room-changed/.test(code)) return 'You switched conversations, so the upload was discarded.';
+    return fallback;
+  }
+
+  function bindEvents() {
+    els['warning-continue'].addEventListener('click', function () {
+      showScreen('screen-register');
+    });
+
+    els['tab-signup'].addEventListener('click', function () {
+      switchAuthMode('signup');
+    });
+
+    els['tab-login'].addEventListener('click', function () {
+      switchAuthMode('login');
+    });
+
+    els['name-input'].addEventListener('input', function () {
+      setFieldError('');
+      updateRegisterState();
+    });
+
+    els['pass-input'].addEventListener('input', function () {
+      updateRegisterState();
+    });
+
+    els['toggle-pass'].addEventListener('click', function () {
+      var inp = els['pass-input'];
+      var showing = inp.type === 'text';
+      inp.type = showing ? 'password' : 'text';
+      els['eye-icon-show'].hidden = !showing;
+      els['eye-icon-hide'].hidden = showing;
+      els['toggle-pass'].setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+    });
+
+    els['gender-group'].addEventListener('click', function (event) {
+      var btn = event.target.closest ? event.target.closest('[data-gender]') : null;
+      if (!btn) return;
+      selectGender(btn.getAttribute('data-gender'));
+    });
+
+    els['age-select'].addEventListener('change', function () {
+      state.pickAge = els['age-select'].value;
+      updateRegisterState();
+    });
+
+    els.agree.addEventListener('change', updateRegisterState);
+
+    els['register-form'].addEventListener('submit', function (event) {
+      event.preventDefault();
+      join();
+    });
+
+    els['user-list'].addEventListener('click', function (event) {
+      var btn = event.target.closest ? event.target.closest('[data-user-id]') : null;
+      if (!btn) return;
+      var user = state.online.get(btn.dataset.userId);
+      if (user) openChat(user);
+    });
+
+    els['msg-input'].addEventListener('input', function () {
+      autoGrow();
+      updateSendState();
+    });
+
+    els['msg-input'].addEventListener('keydown', function (event) {
+      if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
+      event.preventDefault();
+      if (els['msg-input'].value.trim()) sendText();
+    });
+
+    els['send-btn'].addEventListener('click', function () {
+      if (els['msg-input'].value.trim()) sendText();
+      else if (state.pending) sendPending();
+    });
+
+    els['attach-btn'].addEventListener('click', function () {
+      els['media-input'].click();
+    });
+
+    els['media-input'].addEventListener('change', handleFilePick);
+    els['attach-send'].addEventListener('click', sendPending);
+    els['attach-remove'].addEventListener('click', function () {
+      clearPending();
+      hideAttach();
+    });
+    els['upload-cancel'].addEventListener('click', cancelUpload);
+
+    els['chat-notice-btn'].addEventListener('click', closeChat);
+
+    els['settings-btn'].addEventListener('click', openSettings);
+    els['modal-settings'].addEventListener('click', function (event) {
+      if (event.target.closest && event.target.closest('[data-close-settings]')) closeSettings();
+    });
+    els['modal-settings'].addEventListener('click', function (event) {
+      var btn = event.target.closest ? event.target.closest('[data-set-theme]') : null;
+      if (!btn) return;
+      applyTheme(btn.getAttribute('data-set-theme'), true);
+    });
+    els['leave-btn'].addEventListener('click', function () {
+      closeSettings();
+      leaveSession();
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !els['modal-settings'].hidden) closeSettings();
+    });
+
+    window.addEventListener('pagehide', function () {
+      if (!state.joined || !state.presenceRef) return;
+      try { state.presenceRef.remove(); } catch (err) {}
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();</script>
+</body>
+</html>
